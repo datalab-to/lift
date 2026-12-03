@@ -50,6 +50,7 @@ all = [
 Homepage = "https://github.com/datalab-to/lift"
 Repository = "https://github.com/datalab-to/lift"
 Issues = "https://github.com/datalab-to/lift/issues"
+Community = "https://www.datalab.to/community?utm_source=pypi-lift-pdf&utm_medium=project-urls"
 
 [project.scripts]
 lift_extract = "lift.scripts.extract_cli:main"
