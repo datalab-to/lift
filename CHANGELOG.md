@@ -1,8 +1,5 @@
 # Changelog
 
-Releases before October 2026 are summarized in one line each. Their full notes are on the
-[GitHub releases page](https://github.com/datalab-to/lift/releases).
-
 ## 0.1.2 - 2026-10-05
 
 Fixed:
