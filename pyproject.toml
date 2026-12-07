@@ -60,6 +60,7 @@ lift_app = "lift.scripts.app_launcher:main"
 [dependency-groups]
 dev = [
     "lift-pdf[app]",
+    "pytest>=8.4.2",
 ]
 
 [build-system]
