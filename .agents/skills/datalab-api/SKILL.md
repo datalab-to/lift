@@ -1,5 +1,5 @@
 ---
-name: datalab_api
+name: datalab-api
 description: Extract structured data from documents via the hosted Datalab API - for harder documents, when no GPU/server is available, or when results need verification with confidence scores.
 ---
 
@@ -7,7 +7,7 @@ description: Extract structured data from documents via the hosted Datalab API -
 
 ## Instructions
 
-The Datalab API (https://www.datalab.to) runs document extraction as a managed service with more powerful models than local lift. Use it instead of the `lift_extraction` skill when:
+The Datalab API (https://www.datalab.to) runs document extraction as a managed service with more powerful models than local lift. Use it instead of the `lift-extraction` skill when:
 
 - No lift server or GPU is available locally
 - The document is hard (degraded scans, complex layouts, handwriting) or local extraction gave wrong/hallucinated values
@@ -20,11 +20,11 @@ Requires a `DATALAB_API_KEY` environment variable. If it's not set, ask the user
 Use the helper script in this skill:
 
 ```shell
-python .claude/skills/datalab_api/scripts/datalab_extract.py document.pdf \
+python .agents/skills/datalab-api/scripts/datalab_extract.py document.pdf \
     --schema schema.json > extraction.json
 ```
 
-- `--schema` accepts a `.json` file path or an inline JSON string (standard JSON Schema with a `properties` key — same authoring guidelines as the `lift_extraction` skill).
+- `--schema` accepts a `.json` file path or an inline JSON string (standard JSON Schema with a `properties` key — same authoring guidelines as the `lift-extraction` skill).
 - `--mode` picks the speed/accuracy tradeoff:
 
 | mode | what it does                                         | when                                 |

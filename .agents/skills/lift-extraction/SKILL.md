@@ -1,5 +1,5 @@
 ---
-name: lift_extraction
+name: lift-extraction
 description: Extract structured data from PDFs and images using the local lift model. Use when the user wants data pulled out of documents into JSON matching a schema.
 ---
 
@@ -17,7 +17,7 @@ curl -s --max-time 3 "${VLLM_API_BASE:-http://localhost:8000/v1}/models"
 
 - Response lists a model → server is up, proceed with `--method vllm` (the default).
 - No server but the machine has a CUDA GPU → `--method hf` loads weights in-process (requires `pip install lift-pdf[hf]`; downloads ~19GB on first use).
-- Neither → don't force it. Tell the user they can start a server with `lift_vllm` on a GPU machine, set `VLLM_API_BASE` to a remote server, or use the `datalab_api` skill (hosted, no GPU needed).
+- Neither → don't force it. Tell the user they can start a server with `lift_vllm` on a GPU machine, set `VLLM_API_BASE` to a remote server, or use the `datalab-api` skill (hosted, no GPU needed).
 
 ## Writing schemas
 
@@ -81,4 +81,4 @@ Pass `model=InferenceManager(method="hf")` to reuse a loaded model across many c
 
 - Extraction is `None` / error in metadata: inspect `raw` in `{stem}_metadata.json` — usually truncated generation on very long documents. Retry with `--page-range` to limit pages, or split the document.
 - All pages of a document are sent as one request; a 60-page PDF is ~50k tokens and needs a server started with a large `--max-model-len` (the `lift_vllm` launcher handles this).
-- Values look wrong or hallucinated, or the user needs verified/cited results: use the `datalab_api` skill instead — its `balanced` mode runs per-field verification.
+- Values look wrong or hallucinated, or the user needs verified/cited results: use the `datalab-api` skill instead — its `balanced` mode runs per-field verification.
